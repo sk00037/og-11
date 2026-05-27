@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product – oG-11</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo-transparent.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+      <a href="index.html" class="logo-link"><img src="images/logo-transparent.png" alt="oG-11"></a>
+    </div>
+    <nav class="header-nav">
+      <a href="women.html">Women</a>
+      <a href="men.html">Men</a>
+      <a href="index.html">Shop All</a>
+    </nav>
+    <div class="header-right">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()">Cart <span class="cart-count">0</span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</header>
+
+<main id="pdp-root" class="pdp"></main>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="index.html">oG-11 India</a></p>
+</footer>
+
+<script src="jeans-data.js"></script>
+<script src="app.js"></script>
+<script>
+  let selectedSize = null;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const p = getProductById(id);
+
+    const root = document.getElementById("pdp-root");
+    if (!p) {
+      root.innerHTML = '<p class="empty-msg">Product not found. <a href="index.html">Continue shopping</a></p>';
+      return;
+    }
+
+    document.title = p.name + " – oG-11";
+    selectedSize = (p.sizes && p.sizes[0]) || "—";
+
+    const sizes = (p.sizes || [])
+      .map(
+        (s, i) =>
+          `<button type="button" class="${i === 0 ? "selected" : ""}" data-size="${s}" onclick="pickSize(this)">${s}</button>`
+      )
+      .join("");
+
+    root.innerHTML = `
+      <div class="pdp-gallery">
+        <img src="${p.image}" alt="${p.name}">
+      </div>
+      <div class="pdp-info">
+        ${p.badge ? '<span class="tag-sale" style="position:static;display:inline-block;margin-bottom:12px;">' + p.badge + '</span>' : ""}
+        <h1>${p.name}</h1>
+        <span class="review-line">${p.reviews || 0} reviews · ${fitLabel(p.fit)}</span>
+        ${priceBlock(p)}
+        <p class="modal-label">Select size</p>
+        <div class="size-options" id="pdp-sizes">${sizes}</div>
+        <button type="button" class="btn-full" style="margin-top:20px;" id="pdp-add">Add to cart</button>
+        <button type="button" class="btn-full" style="margin-top:10px;background:#fff;color:#000;border:1px solid #000;" onclick="location.href='cart.html'">Buy now</button>
+        <p class="pdp-desc">Premium quality denim with a comfortable fit. Made for everyday style. Easy returns on first order.</p>
+        <div class="pdp-badges">
+          <span>Proudly Made in India</span>
+          <span>100% Secure Transaction</span>
+          <span>Order Now, Pay on Delivery</span>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("pdp-add").onclick = () => {
+      addToCart(p.name, p.price, selectedSize, p.image, p.id);
+    };
+  });
+
+  function pickSize(btn) {
+    document.querySelectorAll("#pdp-sizes button").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedSize = btn.dataset.size;
+  }
+</script>
+</body>
+</html>

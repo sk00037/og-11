@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Men's Jeans – oG-11</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo-transparent.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="announce-bar">
+  <div class="announce-track">
+    <span>Men's straight &amp; baggy fits</span><span>Pay on delivery nationwide</span>
+    <span>Men's straight &amp; baggy fits</span><span>Pay on delivery nationwide</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="Menu">☰</button>
+      <a href="index.html" class="logo-link"><img src="images/logo-transparent.png" alt="oG-11"></a>
+    </div>
+    <nav class="header-nav">
+      <a href="women.html">Women</a>
+      <a href="men.html" class="active">Men</a>
+      <a href="index.html">Shop All</a>
+    </nav>
+    <div class="header-right">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()">Cart <span class="cart-count">0</span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="index.html">Shop All</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</header>
+
+<div class="collection-banner">
+  <h1>Men's Premium Denim</h1>
+  <p style="color:#6b6b6b;margin-top:8px;">Wide Leg · Straight Fit · Bootcut · Baggy Fit</p>
+</div>
+
+<main class="page-wrap">
+  <div class="shop-tabs">
+    <button type="button" data-tag="all" class="active">All</button>
+    <button type="button" data-tag="wide-leg">Wide Leg</button>
+    <button type="button" data-tag="straight">Straight Fit</button>
+    <button type="button" data-tag="bootcut">Bootcut</button>
+    <button type="button" data-tag="baggy">Baggy Fit</button>
+  </div>
+  <div class="products-grid" data-category="men"></div>
+</main>
+
+<div class="trust-marquee">
+  <div class="trust-track">
+    <div><strong>Proudly Made in India</strong><span>Quality denim</span></div>
+    <div><strong>100% Secure Transaction</strong><span>Safe checkout</span></div>
+    <div><strong>Order Now, Pay on Delivery</strong><span>COD available</span></div>
+    <div><strong>Proudly Made in India</strong><span>Quality denim</span></div>
+    <div><strong>100% Secure Transaction</strong><span>Safe checkout</span></div>
+    <div><strong>Order Now, Pay on Delivery</strong><span>COD available</span></div>
+  </div>
+</div>
+
+<section class="newsletter">
+  <h3>Subscribe to our emails</h3>
+  <p>Men's drops &amp; offers straight to your inbox.</p>
+  <form id="newsletter-form">
+    <input type="email" placeholder="Email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="index.html">oG-11 India</a></p>
+</footer>
+
+<script src="jeans-data.js"></script>
+<script src="app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.querySelector(".products-grid");
+    renderGrid(grid, getProducts("men"));
+  });
+</script>
+</body>
+</html>

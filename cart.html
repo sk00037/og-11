@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart – oG-11</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo-transparent.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a href="index.html" class="logo-link"><img src="images/logo-transparent.png" alt="oG-11"></a>
+    </div>
+    <nav class="header-nav">
+      <a href="women.html">Women</a>
+      <a href="men.html">Men</a>
+      <a href="index.html">Shop All</a>
+    </nav>
+    <div class="header-right">
+      <span class="icon-btn">Cart <span class="cart-count">0</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="collection-banner">
+  <h1>Your Cart</h1>
+</div>
+
+<main class="cart-layout">
+  <div id="cart-lines"></div>
+  <aside class="checkout-box">
+    <h3>Delivery details</h3>
+    <input type="text" id="co-name" placeholder="Full name" required>
+    <input type="tel" id="co-phone" placeholder="Phone number" required>
+    <textarea id="co-address" placeholder="Full address (city, pincode)" required></textarea>
+    <p class="checkout-total" id="cart-page-total">Subtotal: Rs. 0.00</p>
+    <p style="font-size:12px;color:#6b6b6b;margin:0 0 16px;">Pay on delivery · Free shipping above Rs. 999</p>
+    <button type="button" class="btn-full" onclick="checkout()">Place Order</button>
+    <a href="index.html" style="display:block;text-align:center;margin-top:16px;font-size:13px;">Continue shopping</a>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="index.html">oG-11 India</a></p>
+</footer>
+
+<script src="jeans-data.js"></script>
+<script src="app.js"></script>
+<script>
+  function renderCartPage() {
+    const box = document.getElementById("cart-lines");
+    const totalEl = document.getElementById("cart-page-total");
+
+    if (!cart.length) {
+      box.innerHTML = '<p class="empty-msg">Your cart is empty. <a href="women.html">Shop women</a> · <a href="men.html">Shop men</a></p>';
+      totalEl.textContent = "Subtotal: Rs. 0.00";
+      return;
+    }
+
+    box.innerHTML = cart
+      .map(
+        (item, i) => `
+      <div class="cart-line">
+        <img src="${item.image || ""}" alt="">
+        <div>
+          <strong>${item.name}</strong>
+          <p style="margin:4px 0;color:#6b6b6b;font-size:13px;">Size: ${item.size}</p>
+          <p style="margin:0;font-weight:600;">${formatPrice(item.price)}</p>
+        </div>
+        <button type="button" onclick="removeItem(${i})">Remove</button>
+      </div>`
+      )
+      .join("");
+
+    totalEl.textContent = "Subtotal: " + formatPrice(cartTotal());
+    updateCartCount();
+  }
+
+  document.addEventListener("DOMContentLoaded", renderCartPage);
+</script>
+</body>
+</html>

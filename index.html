@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Jeans – Wide Leg, Baggy, Bootcut | oG-11</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="oG-11 — Premium quality jeans for men & women. Baggy, bootcut, cargo & more. Pay on delivery.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo-transparent.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="announce-bar">
+  <div class="announce-track">
+    <span>2,500+ Reviews</span><span>New arrivals every week</span><span>Seen on trendsetters across India</span><span>Order now, pay on delivery</span>
+    <span>2,500+ Reviews</span><span>New arrivals every week</span><span>Seen on trendsetters across India</span><span>Order now, pay on delivery</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <a href="index.html" class="logo-link"><img src="images/logo-transparent.png" alt="oG-11"></a>
+    </div>
+    <nav class="header-nav">
+      <a href="women.html">Women</a>
+      <a href="men.html">Men</a>
+      <a href="index.html" class="active">Shop All</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input type="search" id="search-input" placeholder="Search" aria-label="Search">
+      </div>
+      <button type="button" class="icon-btn" onclick="openCartDrawer()">Cart <span class="cart-count">0</span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="index.html">Shop All</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="section-head">
+    <h2>Top Rated Jeans From oG-11</h2>
+  </div>
+
+  <div class="carousel-wrap">
+    <button type="button" class="carousel-btn prev" onclick="carouselNav('feat-track',-1)" aria-label="Previous">‹</button>
+    <div id="feat-track" class="carousel-track"></div>
+    <button type="button" class="carousel-btn next" onclick="carouselNav('feat-track',1)" aria-label="Next">›</button>
+  </div>
+
+  <div class="section-head">
+    <h2>Shop the latest</h2>
+  </div>
+
+  <div class="shop-tabs">
+    <button type="button" data-tag="all" class="active">All</button>
+    <button type="button" data-tag="wide-leg">Wide Leg</button>
+    <button type="button" data-tag="straight">Straight Fit</button>
+    <button type="button" data-tag="bootcut">Bootcut</button>
+    <button type="button" data-tag="baggy">Baggy Fit</button>
+  </div>
+
+  <div id="main-shop-grid" class="products-grid" data-category=""></div>
+
+  <div class="section-head" style="padding-top:56px;">
+    <h2>Shop the look</h2>
+  </div>
+  <div id="look-track" class="look-scroll"></div>
+
+</main>
+
+<div class="trust-marquee">
+  <div class="trust-track">
+    <div><strong>Proudly Made in India</strong><span>Quality denim</span></div>
+    <div><strong>100% Secure Transaction</strong><span>Safe checkout</span></div>
+    <div><strong>Order Now, Pay on Delivery</strong><span>COD available</span></div>
+    <div><strong>Proudly Made in India</strong><span>Quality denim</span></div>
+    <div><strong>100% Secure Transaction</strong><span>Safe checkout</span></div>
+    <div><strong>Order Now, Pay on Delivery</strong><span>COD available</span></div>
+  </div>
+</div>
+
+<section class="reviews-block">
+  <div class="big-stars">★★★★★</div>
+  <h3>Let customers speak for us</h3>
+  <p><strong>4.59</strong> ★ (2,500+)</p>
+  <span class="verified">Verified</span>
+</section>
+
+<section class="newsletter">
+  <h3>Subscribe to our emails</h3>
+  <p>Join the oG-11 crew for new drops, offers &amp; style updates.</p>
+  <form id="newsletter-form">
+    <input type="email" placeholder="Email address" required aria-label="Email">
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="index.html">oG-11 India</a>. All rights reserved.</p>
+</footer>
+
+<script src="jeans-data.js"></script>
+<script src="app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const saleItems = getProducts().filter((p) => p.badge === "Sale" || p.originalPrice);
+    document.getElementById("feat-track").innerHTML = (saleItems.length ? saleItems : getProducts().slice(0, 8))
+      .slice(0, 10).map(featuredCardHTML).join("");
+
+    renderGrid(document.getElementById("main-shop-grid"), getProducts());
+
+    document.getElementById("look-track").innerHTML = getProducts()
+      .filter((p) => p.category === "women")
+      .slice(0, 9)
+      .map(lookCardHTML)
+      .join("");
+  });
+</script>
+</body>
+</html>
